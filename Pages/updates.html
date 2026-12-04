@@ -99,10 +99,10 @@
         <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
             <ul class="space-y-3 text-sm leading-relaxed text-slate-300">
                 <li class="flex gap-3"><span class="flex-none text-amber-400">•</span>
-                    <span>New stones: the <strong class="text-white">Undead Stone</strong> and <strong
-                            class="text-white">Alchemist Stone</strong>, plus three starter stones (<strong
-                            class="text-white">Farmer</strong>, <strong class="text-white">Spider</strong>, <strong
-                            class="text-white">Fish</strong>) that new players pick from a menu the first time they join.</span>
+                    <span>New stones: the <strong class="text-white">Undead</strong>, <strong
+                            class="text-white">Alchemist</strong> and <strong class="text-white">Cosmic</strong>
+                        Stones, plus six starter stones that new players are handed one of at random the first time
+                        they join.</span>
                 </li>
                 <li class="flex gap-3"><span class="flex-none text-amber-400">•</span>
                     <span>Every stone got a balance pass, new always-on passives, and a new animation while its ability runs.</span>
@@ -120,10 +120,17 @@
                             class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone recipe</code>.</span>
                 </li>
                 <li class="flex gap-3"><span class="flex-none text-amber-400">•</span>
-                    <span><strong class="text-white">Latest patch:</strong> damage buffs are smaller on Melee, Water,
+                    <span><strong class="text-white">Previous patch:</strong> damage buffs are smaller on Melee, Water,
                         Dragon and the Alchemist Stone; the Dragon Stone's breath zone is gone; the Shadow Stone is
                         now untouchable while active; the Undead Stone's drowned is now a husk with a Sharpness III
                         sword; starter stones got reworked numbers; and 11 stones have new crafting recipes.</span>
+                </li>
+                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span>
+                    <span><strong class="text-white">Latest patch:</strong> six starter stones now, handed out at
+                        random — Arachnean (was Spider, with a new ability), Water, Fire, Wealth, Lightning and Earth.
+                        The Farmer and Fish Stones are gone. The new <strong class="text-white">Cosmic Stone</strong>
+                        is craftable. The Blood Stone is toned down, and Sunstone SMP now runs on
+                        <strong class="text-white">Minecraft 26.3</strong>.</span>
                 </li>
             </ul>
         </article>
@@ -185,64 +192,121 @@
             other stone.
         </p>
 
-        <h3 class="mb-6 mt-14 text-xl font-bold text-white">Starter Stones</h3>
-        <p class="mb-6 max-w-2xl text-sm leading-relaxed text-slate-400">
-            New players get a menu on their first login and pick one of the three below. They have no ability, only
-            passives, can't be crafted, and an equipped starter stone is never lost when you die. The old "random
-            stone when you first join" is gone, replaced by this menu.
-        </p>
-
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <!-- Farmer -->
-            <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 border-t-4 border-t-lime-500">
-                <div class="flex items-center justify-between">
-                    <h4 class="flex items-center gap-2 text-base font-bold text-white">
-                        <span class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-lime-500/15 text-lg">🌾</span>
-                        Farmer Stone
-                    </h4>
-                    <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold text-slate-400">Starter</span>
-                </div>
-                <ul class="mt-4 space-y-1.5 text-sm text-slate-400">
-                    <li class="flex gap-2"><span class="text-lime-400">•</span>+7% damage while holding a hoe in your
-                        off hand (replaces the saturation bonus).
+        <h3 class="mb-6 mt-14 text-xl font-bold text-white">New Craftable Stone</h3>
+        <div class="grid gap-5 sm:grid-cols-2">
+            <!-- Cosmic Stone -->
+            <article class="rounded-2xl border border-indigo-400/30 bg-gradient-to-b from-indigo-500/10 to-transparent p-6 shadow-lg shadow-indigo-500/10 ring-1 ring-indigo-400/20">
+                <h4 class="flex items-center gap-2 text-base font-bold text-white">
+                    <span class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-indigo-500/15 text-lg">🌌</span>
+                    Cosmic Stone
+                </h4>
+                <ul class="mt-4 space-y-1.5 text-sm text-slate-300">
+                    <li class="flex gap-2"><span class="text-indigo-400">•</span><span
+                            class="font-semibold text-slate-200">Always on:</span> projectiles shot by players you
+                        don't trust are slowed by 65% once they get within 5 blocks of you.
                     </li>
-                    <li class="flex gap-2"><span class="text-lime-400">•</span>+10% speed on dirt, grass, coarse dirt,
-                        podzol, rooted dirt, mud, farmland, dirt paths, moss and mycelium.
+                    <li class="flex gap-2"><span class="text-indigo-400">•</span>Ability (60s cooldown): swap places
+                        with an enemy player and blind them for 3s. After 7 seconds you both go back. A small portal
+                        opens where each of you stood.
                     </li>
-                </ul>
-            </article>
-
-            <!-- Spider -->
-            <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 border-t-4 border-t-violet-500">
-                <div class="flex items-center justify-between">
-                    <h4 class="flex items-center gap-2 text-base font-bold text-white">
-                        <span class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-violet-500/15 text-lg">🕷️</span>
-                        Spider Stone
-                    </h4>
-                    <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold text-slate-400">Starter</span>
-                </div>
-                <ul class="mt-4 space-y-1.5 text-sm text-slate-400">
-                    <li class="flex gap-2"><span class="text-violet-400">•</span>Cobwebs slow you 15% less.</li>
-                    <li class="flex gap-2"><span class="text-violet-400">•</span>You take 20% less fall damage.</li>
-                </ul>
-            </article>
-
-            <!-- Fish -->
-            <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 border-t-4 border-t-cyan-500">
-                <div class="flex items-center justify-between">
-                    <h4 class="flex items-center gap-2 text-base font-bold text-white">
-                        <span class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-cyan-500/15 text-lg">🐟</span>
-                        Fish Stone
-                    </h4>
-                    <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold text-slate-400">Starter</span>
-                </div>
-                <ul class="mt-4 space-y-1.5 text-sm text-slate-400">
-                    <li class="flex gap-2"><span class="text-cyan-400">•</span>You swim 20% faster.</li>
-                    <li class="flex gap-2"><span class="text-cyan-400">•</span>+3% damage while standing in water.
+                    <li class="flex gap-2"><span class="text-indigo-400">•</span>Uses the enemy you're looking at, or
+                        else the nearest one within 30 blocks. If nobody is in range, the cooldown isn't used.
                     </li>
                 </ul>
             </article>
         </div>
+        <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-500">
+            Craftable like any other stone — recipe below. A new resource pack (<code
+                class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">SunstonePack_v6_Cosmic_Arachnean</code>)
+            adds its item and action-bar art, along with art for the Arachnean Stone.
+        </p>
+
+        <h3 class="mb-6 mt-14 text-xl font-bold text-white">Starter Stones, Reworked</h3>
+        <p class="mb-6 max-w-2xl text-sm leading-relaxed text-slate-400">
+            A new player is handed one of six starter stones, picked at random, the first time they join — equipped
+            straight away. The first-login menu is gone. Starter stones can't be crafted, and an equipped one is
+            never lost when you die.
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-white/10">
+            <table class="w-full min-w-[640px] text-left text-sm">
+                <thead>
+                <tr class="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-slate-500">
+                    <th class="px-5 py-3 font-semibold">Starter stone</th>
+                    <th class="px-5 py-3 font-semibold">In short</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                <tr>
+                    <td class="whitespace-nowrap px-5 py-3 font-medium text-slate-200">🕷️ Arachnean</td>
+                    <td class="px-5 py-3 text-slate-400">Cobwebs slow you less. Ability: a big speed burst and poison
+                        on every 3rd hit
+                    </td>
+                </tr>
+                <tr>
+                    <td class="whitespace-nowrap px-5 py-3 font-medium text-slate-200">🌊 Water</td>
+                    <td class="px-5 py-3 text-slate-400">Move better in water. Ability: ride a wave that hits enemies</td>
+                </tr>
+                <tr>
+                    <td class="whitespace-nowrap px-5 py-3 font-medium text-slate-200">🔥 Fire</td>
+                    <td class="px-5 py-3 text-slate-400">Immune to fire and lava. Ability: charge and launch an
+                        exploding fireball
+                    </td>
+                </tr>
+                <tr>
+                    <td class="whitespace-nowrap px-5 py-3 font-medium text-slate-200">💰 Wealth</td>
+                    <td class="px-5 py-3 text-slate-400">Cheaper villager trades. Ability: throw charged emeralds</td>
+                </tr>
+                <tr>
+                    <td class="whitespace-nowrap px-5 py-3 font-medium text-slate-200">⚡ Lightning</td>
+                    <td class="px-5 py-3 text-slate-400">Slightly faster attacks. Ability: charge up a lightning
+                        strike
+                    </td>
+                </tr>
+                <tr>
+                    <td class="whitespace-nowrap px-5 py-3 font-medium text-slate-200">🪨 Earth</td>
+                    <td class="px-5 py-3 text-slate-400">Less knockback. Ability: an obsidian dome and a speed boost</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-500">
+            Water, Fire, Wealth, Lightning and Earth have the same abilities as before — they're just starter stones
+            now, and no longer craftable. If you already own one, you keep it, and it's now never lost on death while
+            equipped.
+        </p>
+
+        <article class="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+            <h4 class="flex items-center gap-2 text-base font-bold text-white">
+                <span class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-violet-500/15 text-lg">🕷️</span>
+                Arachnean Stone <span class="text-sm font-normal text-slate-500">(was the Spider Stone)</span>
+            </h4>
+            <div class="mt-3 flex gap-2 text-xs font-medium">
+                <span class="rounded-full bg-violet-500/10 px-2.5 py-1 text-violet-300">Cooldown 50s</span>
+            </div>
+            <ul class="mt-4 space-y-1.5 text-sm text-slate-300">
+                <li class="flex gap-2"><span class="text-violet-400">•</span><span
+                        class="font-semibold text-slate-200">Always on:</span> cobwebs slow you 15% less. The fall
+                    damage reduction is gone.
+                </li>
+                <li class="flex gap-2"><span class="text-violet-400">•</span>New ability: you move 50% faster for 8s,
+                    and every 3rd hit poisons the enemy for 3s. You get spider legs and cobwebs moving around you
+                    while it runs.
+                </li>
+            </ul>
+        </article>
+
+        <article class="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+            <h4 class="text-base font-bold text-white">Removed</h4>
+            <ul class="mt-3 space-y-2 text-sm leading-relaxed text-slate-400">
+                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span>The Farmer Stone and Fish Stone
+                    are gone. If a player still had one, it became a random starter stone.
+                </li>
+                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span>The first-login menu is gone —
+                    replaced by a random starter stone.
+                </li>
+            </ul>
+        </article>
     </section>
 
     <!-- Balance changes -->
@@ -426,7 +490,7 @@
         </div>
 
         <!-- Latest patch balance changes -->
-        <h3 class="mb-4 mt-12 text-lg font-semibold text-white">Latest Patch</h3>
+        <h3 class="mb-4 mt-12 text-lg font-semibold text-white">Previous Patch</h3>
         <p class="mb-4 max-w-2xl text-sm leading-relaxed text-slate-400">A follow-up pass that trims some of the
             numbers above and removes the Dragon Stone's breath zone.</p>
         <div class="overflow-x-auto rounded-2xl border border-white/10">
@@ -508,6 +572,36 @@
             </table>
         </div>
 
+        <h3 class="mb-4 mt-12 text-lg font-semibold text-white">Latest Patch</h3>
+        <div class="overflow-x-auto rounded-2xl border border-white/10">
+            <table class="w-full min-w-[500px] text-left text-sm">
+                <thead>
+                <tr class="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-slate-500">
+                    <th class="px-5 py-3 font-semibold">Blood Stone</th>
+                    <th class="px-5 py-3 font-semibold">Before</th>
+                    <th class="px-5 py-3 font-semibold">Now</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                <tr>
+                    <td class="whitespace-nowrap px-5 py-3 font-medium text-slate-200">Speed boost</td>
+                    <td class="px-5 py-3 text-slate-400">+20%</td>
+                    <td class="px-5 py-3 text-slate-400">+10%</td>
+                </tr>
+                <tr>
+                    <td class="whitespace-nowrap px-5 py-3 font-medium text-slate-200">Damage boost</td>
+                    <td class="px-5 py-3 text-slate-400">+10%</td>
+                    <td class="px-5 py-3 text-slate-400">+5%</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-400">
+            <strong class="text-white">Shadow Stone:</strong> other players can now see its dark swirling particles
+            while it's active. Nothing else changes — the user is still completely invisible, their armor still
+            doesn't show, and nothing can hit them.
+        </p>
+
         <h3 class="mb-4 mt-12 text-lg font-semibold text-white">Starter Stones, Rebalanced</h3>
         <div class="overflow-x-auto rounded-2xl border border-white/10">
             <table class="w-full min-w-[640px] text-left text-sm">
@@ -548,6 +642,11 @@
                 </tbody>
             </table>
         </div>
+        <p class="mt-3 max-w-2xl text-xs text-slate-500">
+            Superseded by the latest patch: the Farmer and Fish Stones are gone, and Spider is now the Arachnean
+            Stone with a new ability — see <a href="#new-stones" class="text-amber-300 underline">New Stones</a>
+            above.
+        </p>
 
         <!-- Passives -->
         <h3 class="mb-4 mt-12 text-lg font-semibold text-white">New Always-On Passives</h3>
@@ -703,9 +802,51 @@
                 <li class="flex gap-3"><span class="flex-none text-amber-400">•</span>The Air Stone now appears in
                     <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone recipe</code>.
                 </li>
+                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span><code
+                        class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone recipe</code> now lists only
+                    the stones you can actually craft right now. Starter stones, event stones and anything staff have
+                    switched off don't show up.
+                </li>
             </ul>
             <p class="mt-4 text-xs text-slate-500">
                 The Undead and Alchemist Stones can now be crafted like any other stone.
+            </p>
+        </article>
+
+        <article class="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+            <h3 class="text-lg font-semibold text-white">Latest Patch: Recipe Changes</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                The Plant Stone's recipe changed, and the new Cosmic Stone is craftable. Changed ingredients are in
+                <strong class="text-white">bold</strong>.
+            </p>
+            <div class="mt-5 overflow-x-auto rounded-2xl border border-white/10">
+                <table class="w-full min-w-[720px] text-left text-sm">
+                    <thead>
+                    <tr class="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-slate-500">
+                        <th class="px-5 py-3 font-semibold">Stone</th>
+                        <th class="px-5 py-3 font-semibold">Top row</th>
+                        <th class="px-5 py-3 font-semibold">Middle row</th>
+                        <th class="px-5 py-3 font-semibold">Bottom row</th>
+                    </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5">
+                    <tr>
+                        <td class="whitespace-nowrap px-5 py-3 font-medium text-slate-200">🌿 Plant <span class="text-slate-500">(changed)</span></td>
+                        <td class="px-5 py-3 text-slate-400"><strong class="text-white">Emerald Block, Diamond Block, Emerald Block</strong></td>
+                        <td class="px-5 py-3 text-slate-400"><strong class="text-white">Totem of Undying, Enchanted Golden Apple, Totem of Undying</strong></td>
+                        <td class="px-5 py-3 text-slate-400"><strong class="text-white">Emerald Block, Diamond Block, Emerald Block</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="whitespace-nowrap px-5 py-3 font-medium text-slate-200">🌌 Cosmic <span class="text-slate-500">(new)</span></td>
+                        <td class="px-5 py-3 text-slate-400">Eye of Ender, End Crystal, Eye of Ender</td>
+                        <td class="px-5 py-3 text-slate-400">End Crystal, Nether Star, End Crystal</td>
+                        <td class="px-5 py-3 text-slate-400">Eye of Ender, End Crystal, Eye of Ender</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="mt-4 text-xs text-slate-500">
+                The Lightning, Water, Fire, Earth and Wealth recipes are gone, because those are starter stones now.
             </p>
         </article>
 
@@ -800,7 +941,8 @@
                     class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone craft enable undead</code> or
                 <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone craft enable alchemist</code>.
                 <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone recipe</code> shows every
-                recipe above.
+                recipe above — except the Lightning, Water, Earth and Wealth ones, which are gone now that those are
+                starter stones (see the latest patch below).
             </p>
         </article>
     </section>
@@ -830,10 +972,28 @@
         <article class="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
             <h3 class="text-lg font-semibold text-white">New Look</h3>
             <p class="mt-3 text-sm leading-relaxed text-slate-400">
-                The Undead Stone (a glowing-eyed skull) and the Alchemist Stone (a bubbling potion flask) are getting
-                new item and action-bar icons, in the same style as the other stones — artwork is on the way, so this
-                page uses placeholder icons for now. The Farmer, Spider and Fish starter stones also use placeholder
-                icons until their final art is ready.
+                A new resource pack (<code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">SunstonePack_v6_Cosmic_Arachnean</code>)
+                adds in-game item and action-bar art for the new Cosmic Stone and the Arachnean Stone. This page still
+                uses placeholder icons for the Undead, Alchemist, Cosmic and Arachnean Stones until that art is added
+                here too.
+            </p>
+        </article>
+
+        <article class="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+            <h3 class="text-lg font-semibold text-white">Every Stone Shows What It Does</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                Every stone item now lists its always-on bonus, its ability, its cooldown and how long it lasts —
+                with the real numbers for your server. Stones players already had update to the new text the next
+                time they join.
+            </p>
+        </article>
+
+        <article class="mt-6 rounded-2xl border border-amber-500/20 bg-amber-500/[0.05] p-6 sm:p-8">
+            <h3 class="flex items-center gap-2 text-lg font-semibold text-white"><span>⚠️</span> Minecraft 26.3</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                The plugin has been moved to <span class="font-semibold text-amber-300">Minecraft 26.3</span>
+                (Paper 26.3). Servers need <span class="font-semibold text-amber-300">Java 25</span>. It no longer
+                loads on 1.21.x.
             </p>
         </article>
     </section>
@@ -888,6 +1048,36 @@
         <p class="mt-4 text-sm leading-relaxed text-slate-500">
             Also new for staff: OPs in Creative mode skip the 60-second unequip/re-equip wait. In Survival the wait
             still applies.
+        </p>
+
+        <h3 class="mb-4 mt-12 text-lg font-semibold text-white">New in the Latest Patch</h3>
+        <div class="overflow-x-auto rounded-2xl border border-white/10">
+            <table class="w-full min-w-[640px] text-left text-sm">
+                <thead>
+                <tr class="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-slate-500">
+                    <th class="px-5 py-3 font-semibold">Command</th>
+                    <th class="px-5 py-3 font-semibold">What it does</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                <tr>
+                    <td class="whitespace-nowrap px-5 py-3"><code
+                            class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone inspect
+                        &lt;player&gt;</code></td>
+                    <td class="px-5 py-3 text-slate-400">Opens a screen with every stone an online player has, in
+                        three groups: equipped, in their inventory and in their ender chest. Click a stone to take it
+                        away from that player. Only OPs can use it.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-slate-500">
+            The taken stone goes into your inventory (it drops at your feet if you are full), so nothing is lost. The
+            server console logs who took what from whom. The player has to be online — from the console the command
+            prints the same three groups as text. To delete taken stones instead of keeping them, set
+            <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">general.inspect-gives-stone-to-admin: false</code>.
+            If a stone moved while the screen was open, you're told and the screen refreshes.
         </p>
 
         <h3 class="mb-4 mt-12 text-lg font-semibold text-white">All Other Staff Commands</h3>
@@ -980,8 +1170,8 @@
                     need a server restart, not <code
                             class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone reload</code>.
                 </li>
-                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span><strong class="text-white">Latest
-                    patch (no new commands):</strong> the same forced-once treatment applies to
+                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span><strong class="text-white">Previous
+                    patch:</strong> the same forced-once treatment applies to
                     <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">stones.alchemist.max-damage-percent</code>
                     (15), <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">stones.dragon.passive-damage-multiplier</code>
                     (1.05), <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">stones.melee.damage-multiplier</code>
@@ -1005,6 +1195,39 @@
                     and <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">stones.undead.drowned-count</code>
                     no longer do anything and can be deleted. The 11 new recipes also need a restart, not
                     <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone reload</code>.
+                </li>
+                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span><strong class="text-white">Latest
+                    patch:</strong> <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">Java 25</code> is
+                    required (Minecraft 26.3) — update the server's Java before updating the plugin.
+                </li>
+                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span><strong class="text-white">Blood
+                    Stone:</strong> if you never changed its speed or damage values, they move to the new numbers
+                    automatically. Values you edited are kept.
+                </li>
+                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span>Settings:
+                    <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">stones.arachnean</code>,
+                    <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">stones.cosmic</code> and
+                    <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">general.inspect-gives-stone-to-admin</code>
+                    are added automatically. <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">stones.farmer</code>,
+                    <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">stones.fish</code> and
+                    <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">stones.spider</code> no longer do
+                    anything.
+                </li>
+                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span>Starter stones can't be crafted
+                    or enabled with <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone craft</code>.
+                    <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone trial &lt;stone&gt;</code>
+                    still works for them.
+                </li>
+                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span>Old stones: Farmer and Fish
+                    stones are converted when their owner next joins. A stone in a world chest that nobody opens is
+                    not converted. The old command name <code
+                            class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">spider</code> still works.
+                </li>
+                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span>Recipe changes need a server
+                    restart, not <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone reload</code>.
+                </li>
+                <li class="flex gap-3"><span class="flex-none text-amber-400">•</span>Resource pack: switch to
+                    <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">SunstonePack_v6_Cosmic_Arachnean</code>.
                 </li>
             </ul>
         </article>

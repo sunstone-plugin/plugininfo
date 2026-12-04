@@ -54,18 +54,13 @@ if (sections.length && navLinks.length) {
 // Recipe viewer
 const RECIPES = [
     { key: 'plant', name: 'Plant Stone', color: 'emerald', icon: 'Plant_Stone.png' },
-    { key: 'lightning', name: 'Lightning Stone', color: 'yellow', icon: 'Lightning_Stone.png' },
     { key: 'shadow', name: 'Shadow Stone', color: 'purple', icon: 'Shadow_Stone.png' },
     { key: 'melee', name: 'Melee Stone', color: 'red', icon: 'Melee_Stone.png' },
-    { key: 'water', name: 'Water Stone', color: 'blue', icon: 'Water_Stone.png' },
-    { key: 'fire', name: 'Fire Stone', color: 'orange', icon: 'Fire_Stone.png' },
-    { key: 'earth', name: 'Earth Stone', color: 'stone', icon: 'Earth_Stone.png' },
     { key: 'speed', name: 'Speed Stone', color: 'cyan', icon: 'Speed_Stone.png' },
     { key: 'health', name: 'Health Stone', color: 'pink', icon: 'Health_Stone.png' },
     { key: 'escaper', name: 'Escaper Stone', color: 'violet', icon: 'Escaper_Stone.png' },
     { key: 'miner', name: 'Miner Stone', color: 'amber', icon: 'Miner_Stone.png' },
     { key: 'mischief', name: 'Mischief Stone', color: 'fuchsia', icon: 'Mischief_Stone.png' },
-    { key: 'wealth', name: 'Wealth Stone', color: 'lime', icon: 'Wealth_Stone.png' },
     { key: 'blood', name: 'Blood Stone', color: 'rose', icon: 'Blood_Stone.png' },
     { key: 'air', name: 'Air Stone', color: 'sky', icon: 'Air_Stone.png' },
 ];
