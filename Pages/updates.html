@@ -143,7 +143,7 @@
             <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">New Stones</h2>
         </div>
 
-        <h3 class="mb-6 text-xl font-bold text-white">Event Stones</h3>
+        <h3 class="mb-6 text-xl font-bold text-white">New Craftable Stones</h3>
         <div class="grid gap-5 sm:grid-cols-2">
             <!-- Undead Stone -->
             <article class="rounded-2xl border border-green-400/30 bg-gradient-to-b from-green-500/10 to-transparent p-6 shadow-lg shadow-green-500/10 ring-1 ring-green-400/20">
@@ -185,15 +185,7 @@
                     </li>
                 </ul>
             </article>
-        </div>
 
-        <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-500">
-            Unlike the Sunstone, Moonstone and Dragon Stone, the Undead and Alchemist Stones can be crafted like any
-            other stone.
-        </p>
-
-        <h3 class="mb-6 mt-14 text-xl font-bold text-white">New Craftable Stone</h3>
-        <div class="grid gap-5 sm:grid-cols-2">
             <!-- Cosmic Stone -->
             <article class="rounded-2xl border border-indigo-400/30 bg-gradient-to-b from-indigo-500/10 to-transparent p-6 shadow-lg shadow-indigo-500/10 ring-1 ring-indigo-400/20">
                 <h4 class="flex items-center gap-2 text-base font-bold text-white">
@@ -215,10 +207,12 @@
                 </ul>
             </article>
         </div>
+
         <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-500">
-            Craftable like any other stone — recipe below. A new resource pack (<code
+            Unlike the Sunstone, Moonstone and Dragon Stone, these three are craftable like any other stone —
+            recipes below. A new resource pack (<code
                 class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">SunstonePack_v6_Cosmic_Arachnean</code>)
-            adds its item and action-bar art, along with art for the Arachnean Stone.
+            adds the Cosmic Stone's item and action-bar art, along with art for the Arachnean Stone.
         </p>
 
         <h3 class="mb-6 mt-14 text-xl font-bold text-white">Starter Stones, Reworked</h3>
@@ -937,10 +931,11 @@
                 </table>
             </div>
             <p class="mt-4 text-xs text-slate-500">
-                The Undead and Alchemist Stones are event stones, so they can only be crafted once staff run <code
-                    class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone craft enable undead</code> or
+                At this patch the Undead and Alchemist Stones were event stones, craftable only once staff ran
+                <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone craft enable undead</code> or
                 <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone craft enable alchemist</code>.
-                <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone recipe</code> shows every
+                They aren't event stones anymore — see New Stones above. <code
+                    class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone recipe</code> shows every
                 recipe above — except the Lightning, Water, Earth and Wealth ones, which are gone now that those are
                 starter stones (see the latest patch below).
             </p>
@@ -1021,7 +1016,7 @@
                             class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">/stone craft enable
                         &lt;stone|all&gt;</code></td>
                     <td class="px-5 py-3 text-slate-400">Allows a stone (or every stone that has a recipe) to be
-                        crafted. Enabling an event stone that has a recipe (Undead, Alchemist) makes it craftable.
+                        crafted. Enabling an event stone that has a recipe makes it craftable.
                         Stones with no recipe can't be enabled and a warning is shown.
                     </td>
                 </tr>
