@@ -51,91 +51,140 @@ if (sections.length && navLinks.length) {
     sections.forEach((section) => observer.observe(section));
 }
 
-// Recipe viewer
-const RECIPES = [
-    { key: 'plant', name: 'Plant Stone', color: 'emerald', icon: 'Plant_Stone.png' },
-    { key: 'shadow', name: 'Shadow Stone', color: 'purple', icon: 'Shadow_Stone.png' },
-    { key: 'melee', name: 'Melee Stone', color: 'red', icon: 'Melee_Stone.png' },
-    { key: 'speed', name: 'Speed Stone', color: 'cyan', icon: 'Speed_Stone.png' },
-    { key: 'health', name: 'Health Stone', color: 'pink', icon: 'Health_Stone.png' },
-    { key: 'escaper', name: 'Escaper Stone', color: 'violet', icon: 'Escaper_Stone.png' },
-    { key: 'miner', name: 'Miner Stone', color: 'amber', icon: 'Miner_Stone.png' },
-    { key: 'mischief', name: 'Mischief Stone', color: 'fuchsia', icon: 'Mischief_Stone.png' },
-    { key: 'blood', name: 'Blood Stone', color: 'rose', icon: 'Blood_Stone.png' },
-    { key: 'air', name: 'Air Stone', color: 'sky', icon: 'Air_Stone.png' },
-];
-
+// Recipe viewer. The recipes come from recipes-data.js, which is generated from the plugin's source.
 const STONE_ICON_BASE = 'Static/Assets/Images/Stones/';
-const RECIPE_IMAGE_BASE = 'Static/Assets/Images/stone_crafting_recipes/';
+const ITEM_ICON_BASE = 'Static/Assets/Images/items/';
+const RECIPE_COLORS = {
+    plant: 'emerald', shadow: 'purple', melee: 'red', speed: 'cyan', health: 'pink', escaper: 'violet',
+    miner: 'amber', mischief: 'fuchsia', blood: 'rose', cosmic: 'indigo', air: 'sky', undead: 'green',
+    alchemist: 'fuchsia',
+};
 
 const recipePicker = document.getElementById('recipe-picker');
 const recipeTitleIcon = document.getElementById('recipe-title-icon');
 const recipeTitleText = document.getElementById('recipe-title-text');
-const recipeImage = document.getElementById('recipe-image');
+const recipeGrid = document.getElementById('recipe-grid');
+const recipeResult = document.getElementById('recipe-result');
+const recipeTotals = document.getElementById('recipe-totals');
+const recipeTooltip = document.getElementById('recipe-tooltip');
 const recipePrev = document.getElementById('recipe-prev');
 const recipeNext = document.getElementById('recipe-next');
-const recipeImageBtn = document.getElementById('recipe-image-btn');
-const recipeLightbox = document.getElementById('recipe-lightbox');
-const recipeLightboxImg = document.getElementById('recipe-lightbox-img');
-const recipeLightboxClose = document.getElementById('recipe-lightbox-close');
 
-if (recipePicker && recipeImage) {
+if (recipePicker && recipeGrid && typeof RECIPE_DATA !== 'undefined') {
+    const { recipes, items } = RECIPE_DATA;
     let activeIndex = 0;
+    let potionFrame = 0;
+
+    const stoneIcon = (recipe) =>
+        `${STONE_ICON_BASE}${recipe.key.charAt(0).toUpperCase()}${recipe.key.slice(1)}_Stone.png`;
 
     const tabClasses = (recipe, isActive) =>
         `recipe-tab inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
             isActive
-                ? `border-${recipe.color}-400/50 bg-${recipe.color}-500/10 text-${recipe.color}-200`
+                ? `border-${RECIPE_COLORS[recipe.key]}-400/50 bg-${RECIPE_COLORS[recipe.key]}-500/10 text-${RECIPE_COLORS[recipe.key]}-200`
                 : 'border-white/10 bg-white/[0.03] text-slate-400 hover:bg-white/10'
         }`;
 
-    const tabButtons = RECIPES.map((recipe, index) => {
+    const moveTooltip = (x, y) => {
+        const { width, height } = recipeTooltip.getBoundingClientRect();
+        recipeTooltip.style.left = `${Math.max(8, Math.min(x + 14, window.innerWidth - width - 8))}px`;
+        recipeTooltip.style.top = `${Math.max(8, Math.min(y - height - 10, window.innerHeight - height - 8))}px`;
+    };
+
+    const hideTooltip = () => recipeTooltip.classList.add('hidden');
+
+    const showTooltip = (title, note, x, y) => {
+        recipeTooltip.children[0].textContent = title;
+        recipeTooltip.children[1].textContent = note || '';
+        recipeTooltip.children[1].classList.toggle('hidden', !note);
+        recipeTooltip.classList.remove('hidden');
+        moveTooltip(x, y);
+    };
+
+    // One inventory slot; with no icons it is an empty square.
+    const slot = (title, note, icons, size) => {
+        const element = document.createElement(icons ? 'button' : 'div');
+        element.className = `relative flex ${size} items-center justify-center border-2 border-b-white border-l-slate-800 border-r-white border-t-slate-800 bg-[#8b8b8b]`;
+        if (!icons) return element;
+        element.type = 'button';
+        element.className += ' cursor-help hover:bg-[#c5c5c5] focus:outline-2 focus:outline-amber-300';
+        element.setAttribute('aria-label', note ? `${title}. ${note}` : title);
+        const image = document.createElement('img');
+        image.src = icons[0];
+        image.alt = '';
+        image.className = 'h-[85%] w-[85%] [image-rendering:pixelated]';
+        if (icons.length > 1) image.dataset.frames = icons.join('|');
+        element.appendChild(image);
+        element.addEventListener('pointerenter', (event) => showTooltip(title, note, event.clientX, event.clientY));
+        element.addEventListener('pointermove', (event) => moveTooltip(event.clientX, event.clientY));
+        element.addEventListener('pointerleave', hideTooltip);
+        const showAtSlot = () => {
+            const box = element.getBoundingClientRect();
+            showTooltip(title, note, box.left, box.top);
+        };
+        element.addEventListener('focus', showAtSlot);
+        element.addEventListener('click', showAtSlot);
+        element.addEventListener('blur', hideTooltip);
+        return element;
+    };
+
+    const itemSlot = (id, size) => {
+        if (!id) return slot('', '', null, size);
+        const item = items[id];
+        return slot(item.name, item.note, item.icons.map((icon) => `${ITEM_ICON_BASE}${icon}.png`), size);
+    };
+
+    function setActiveRecipe(index) {
+        activeIndex = (index + recipes.length) % recipes.length;
+        const recipe = recipes[activeIndex];
+
+        tabButtons.forEach((button, i) => {
+            button.className = tabClasses(recipes[i], i === activeIndex);
+        });
+
+        hideTooltip();
+        recipeTitleIcon.src = stoneIcon(recipe);
+        recipeTitleIcon.alt = `${recipe.name} icon`;
+        recipeTitleText.textContent = recipe.name;
+        recipeGrid.replaceChildren(...recipe.grid.map((id) => itemSlot(id, 'h-14 w-14 sm:h-20 sm:w-20')));
+        recipeResult.replaceChildren(slot(recipe.name, 'Starts a stone trial', [stoneIcon(recipe)], 'h-16 w-16 sm:h-24 sm:w-24'));
+
+        const totals = new Map();
+        recipe.grid.filter(Boolean).forEach((id) => totals.set(id, (totals.get(id) || 0) + 1));
+        recipeTotals.replaceChildren(...[...totals].map(([id, count]) => {
+            const entry = document.createElement('li');
+            entry.className = 'rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300';
+            entry.textContent = `${count} × ${items[id].name}`;
+            return entry;
+        }));
+    }
+
+    const tabButtons = recipes.map((recipe, index) => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = tabClasses(recipe, false);
-        button.innerHTML = `<img src="${STONE_ICON_BASE}${recipe.icon}" alt="" class="h-4 w-4 flex-none [image-rendering:pixelated]"><span>${recipe.name.replace(' Stone', '')}</span>`;
+        button.innerHTML = `<img src="${stoneIcon(recipe)}" alt="" class="h-4 w-4 flex-none [image-rendering:pixelated]"><span>${recipe.name.replace(' Stone', '')}</span>`;
         button.addEventListener('click', () => setActiveRecipe(index));
         recipePicker.appendChild(button);
         return button;
     });
 
-    function setActiveRecipe(index) {
-        activeIndex = (index + RECIPES.length) % RECIPES.length;
-        const recipe = RECIPES[activeIndex];
-
-        tabButtons.forEach((button, i) => {
-            button.className = tabClasses(RECIPES[i], i === activeIndex);
-        });
-
-        recipeTitleIcon.src = `${STONE_ICON_BASE}${recipe.icon}`;
-        recipeTitleIcon.alt = `${recipe.name} icon`;
-        recipeTitleText.textContent = recipe.name;
-        recipeImage.src = `${RECIPE_IMAGE_BASE}${recipe.key}.png`;
-        recipeImage.alt = `${recipe.name} recipe`;
-    }
-
     recipePrev?.addEventListener('click', () => setActiveRecipe(activeIndex - 1));
     recipeNext?.addEventListener('click', () => setActiveRecipe(activeIndex + 1));
-
-    recipeImageBtn?.addEventListener('click', () => {
-        recipeLightboxImg.src = recipeImage.src;
-        recipeLightboxImg.alt = recipeImage.alt;
-        recipeLightbox.classList.remove('hidden');
-        recipeLightbox.classList.add('flex');
-    });
-
-    const closeLightbox = () => {
-        recipeLightbox.classList.add('hidden');
-        recipeLightbox.classList.remove('flex');
-    };
-
-    recipeLightboxClose?.addEventListener('click', closeLightbox);
-    recipeLightbox?.addEventListener('click', (event) => {
-        if (event.target === recipeLightbox) closeLightbox();
-    });
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'Escape') hideTooltip();
     });
+    window.addEventListener('scroll', hideTooltip);
+
+    // Potion slots cycle through the forms that work, as on the Minecraft Wiki.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setInterval(() => {
+            potionFrame += 1;
+            recipeGrid.querySelectorAll('img[data-frames]').forEach((image) => {
+                const frames = image.dataset.frames.split('|');
+                image.src = frames[potionFrame % frames.length];
+            });
+        }, 1200);
+    }
 
     setActiveRecipe(0);
 }
